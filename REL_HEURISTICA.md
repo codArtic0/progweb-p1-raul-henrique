@@ -88,8 +88,11 @@ A nota não mudou, e já era 100 antes de eu começar. Os problemas que encontre
 |----------|-------------|--------|
 | 2 | A confirmação de remover mostra o nome do hábito e, para registros, hábito e data | `634a880` |
 | 3 | Título de cada seção com `tabindex="-1"` e foco nele depois de remover | `ecbbe1b` |
+| Extra | O `confirm()` saiu: remover agora avisa "Hábito \"X\" removido." com um botão **Desfazer** (recria o hábito ou o registro). O foco vai para o botão Desfazer e, se ele sumir (8 s) ou for usado, volta para o título da seção | `7940b42` |
 
-Depois das correções, refiz o teste: "Remover o hábito "Alongamento"? Esta ação não pode ser desfeita.", "Remover o registro de "Academia" em 01/12/2026? …", e o foco vai para o título da seção.
+Depois das correções 2 e 3, refiz o teste: o diálogo passou a citar o nome ("Remover o hábito "Alongamento"?") e o foco foi para o título da seção. Em seguida fiz o extra do tutorial e troquei o diálogo por "Desfazer": ao remover, aparece "Hábito "Alongamento" removido. [Desfazer]" com o foco no botão; Enter restaura o hábito (foco no título) e, se ninguém clicar, o aviso some em 8 s e o foco vai para o título. O mesmo vale para os registros. Isso também resolve a dúvida do problema 2, porque o aviso cita o nome.
+
+![Aviso de remoção com o botão Desfazer](docs/s6/extra-desfazer.png)
 
 ![Depois de remover, o foco está no título Hábitos](docs/s6/p3c-foco-no-titulo-depois-da-correcao.png)
 
