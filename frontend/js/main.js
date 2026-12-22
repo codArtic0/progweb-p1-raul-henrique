@@ -10,6 +10,7 @@ import { hojeView } from './ui/hojeView.js';
 import { hidratarIcones } from './ui/icones.js';
 import './ui/tema.js'; // liga o botão de tema claro/escuro
 import { aviso } from './ui/aviso.js';
+import { formatarData } from './utils/datas.js';
 
 hidratarIcones(); // troca os data-icone do HTML pelos SVGs
 
@@ -66,7 +67,8 @@ function cancelarEdicaoHabito() {
 }
 
 async function removerHabito(id) {
-  if (!confirm(`Remover o hábito #${id}?`)) return;
+  const alvo = habitos.get().habitos.find((h) => h.id === id);
+  if (!confirm(`Remover o hábito "${alvo.nome}"? Esta ação não pode ser desfeita.`)) return;
   aviso.limpar();
   try {
     await habitoService.remover(id);
@@ -144,7 +146,9 @@ function cancelarEdicaoRegistro() {
 }
 
 async function removerRegistro(id) {
-  if (!confirm(`Remover o registro #${id}?`)) return;
+  const alvo = enriquecer(registros.get().registros, habitos.get().habitos).find((r) => r.id === id);
+  const quem = alvo.habito ? alvo.habito.nome : `hábito #${alvo.habitoId}`;
+  if (!confirm(`Remover o registro de "${quem}" em ${formatarData(alvo.data)}? Esta ação não pode ser desfeita.`)) return;
   aviso.limpar();
   try {
     await registroService.remover(id);
