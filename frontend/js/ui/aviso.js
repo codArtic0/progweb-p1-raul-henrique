@@ -17,7 +17,29 @@ function limpar() {
   caixa.textContent = '';
 }
 
+// Aviso com um botão de ação (ex.: "Desfazer"). Dura mais, para dar tempo de usar.
+// O foco vai para o botão; se o aviso sumir com o foco nele, onExpirar devolve o foco a um lugar coerente.
+function comAcao(texto, rotulo, aoClicar, onExpirar) {
+  clearTimeout(temporizador);
+  caixa.className = 'alert alert-success aviso-flutuante';
+  caixa.setAttribute('role', 'status');
+  caixa.textContent = `${texto} `;
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.className = 'btn btn-sm btn-outline-secondary ms-2';
+  botao.textContent = rotulo;
+  botao.addEventListener('click', () => { limpar(); aoClicar(); });
+  caixa.append(botao);
+  botao.focus();
+  temporizador = setTimeout(() => {
+    const tinhaFoco = document.activeElement === botao;
+    limpar();
+    if (tinhaFoco) onExpirar?.();
+  }, 8000);
+}
+
 export const aviso = {
+  comAcao,
   sucesso: (texto) => mostrar('success', texto),
   erro: (texto) => mostrar('danger', texto),
   limpar,
