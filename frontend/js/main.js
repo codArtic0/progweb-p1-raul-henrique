@@ -75,6 +75,7 @@ async function removerHabito(id) {
     aviso.sucesso('Hábito removido.');
     if (habitos.get().editandoId === id) cancelarEdicaoHabito();
     await carregarHabitos();
+    document.querySelector('#titulo-habitos').focus(); // a linha sumiu: o foco não pode se perder
   } catch (e) {
     aviso.erro(e.message); // ex.: 409 hábito com registros
   }
@@ -155,6 +156,7 @@ async function removerRegistro(id) {
     aviso.sucesso('Registro removido.');
     if (registros.get().editandoId === id) cancelarEdicaoRegistro();
     await carregarRegistros();
+    document.querySelector('#titulo-registros').focus(); // a linha sumiu: o foco não pode se perder
   } catch (e) {
     aviso.erro(e.message);
   }
