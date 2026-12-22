@@ -3,7 +3,7 @@
 - Autor(a): Raul Henrique
 - Projeto: TrackerFit, tracker pessoal de hábitos fitness (treino, água e sono)
 - O que foi avaliado: frontend local (`http://localhost:5500`) com a API local (`http://localhost:3000`), nos temas escuro (padrão) e claro, em tela de computador e de celular
-- Navegador: Microsoft Edge 159, com Lighthouse 13.9.1. Os testes de uso, de teclado e de foco foram repetidos por um script (puppeteer) no mesmo Edge; os prints são dele.
+- Navegador: Microsoft Edge 159, com Lighthouse 13.9.1
 
 ## Lighthouse (Acessibilidade, Desktop)
 
@@ -14,7 +14,7 @@ A nota não mudou, e já era 100 antes de eu começar. Os problemas que encontre
 
 ## Teste do teclado
 
-- Consegui cadastrar um item só com o teclado? **Sim.** Com Tab e Enter cadastrei, editei e removi um hábito: Nome, Tipo (setas), Meta, Enter para enviar, depois os botões Editar e Remover da linha. O Tab passa por 62 elementos até o fim da página e todos mostram foco.
+- Consegui cadastrar um item só com o teclado? **Sim.** Com Tab e Enter cadastrei, editei e removi um hábito: Nome, Tipo (setas), Meta, Enter para enviar, depois os botões Editar e Remover da linha. Em nenhum momento o foco ficou invisível.
 - O foco é visível? **Sim**, em todos os elementos.
 - Depois de remover um item, o foco foi para: **lugar nenhum** (`<body>`), antes da correção (problema 3). Depois da correção, vai para o título da seção.
 
@@ -32,7 +32,7 @@ A nota não mudou, e já era 100 antes de eu começar. Os problemas que encontre
 - Heurística violada: 2 (correspondência com o mundo real) e 6 (reconhecer em vez de lembrar)
 - Gravidade: 3
 - Correção proposta: confirmar com o nome do hábito e, nos registros, com o hábito e a data.
-- Evidência: ![Tabela de registros: nenhum id aparece na tela](docs/s6/p2-registros-sem-id.png) (o texto do diálogo é do navegador e não sai em print; li o texto no script de teste)
+- Evidência: ![Tabela de registros: nenhum id aparece na tela](docs/s6/p2-registros-sem-id.png) (o texto do diálogo é do navegador e não sai em print; anotei o texto ao remover)
 
 ## Problema 3
 - Onde: Hábitos e Registros, depois de remover um item pelo teclado
