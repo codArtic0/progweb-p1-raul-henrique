@@ -10,6 +10,7 @@ import { hojeView } from './ui/hojeView.js';
 import { hidratarIcones } from './ui/icones.js';
 import './ui/tema.js'; // liga o botão de tema claro/escuro
 import { aviso } from './ui/aviso.js';
+import { formatarData } from './utils/datas.js';
 
 hidratarIcones(); // troca os data-icone do HTML pelos SVGs
 
@@ -65,14 +66,25 @@ function cancelarEdicaoHabito() {
   habitos.set({ editandoId: null });
 }
 
+// Remover não pergunta antes: avisa depois e oferece "Desfazer" (recria o hábito).
 async function removerHabito(id) {
-  if (!confirm(`Remover o hábito #${id}?`)) return;
+  const alvo = habitos.get().habitos.find((h) => h.id === id);
   aviso.limpar();
   try {
     await habitoService.remover(id);
-    aviso.sucesso('Hábito removido.');
     if (habitos.get().editandoId === id) cancelarEdicaoHabito();
     await carregarHabitos();
+    const irParaTitulo = () => document.querySelector('#titulo-habitos').focus(); // a linha sumiu: o foco não pode se perder
+    aviso.comAcao(`Hábito "${alvo.nome}" removido.`, 'Desfazer', async () => {
+      try {
+        await habitoService.criar({ nome: alvo.nome, tipo: alvo.tipo, meta: alvo.meta });
+        await carregarHabitos();
+        aviso.sucesso(`Hábito "${alvo.nome}" restaurado.`);
+      } catch (e) {
+        aviso.erro(e.message);
+      }
+      irParaTitulo();
+    }, irParaTitulo);
   } catch (e) {
     aviso.erro(e.message); // ex.: 409 hábito com registros
   }
@@ -143,14 +155,26 @@ function cancelarEdicaoRegistro() {
   registros.set({ editandoId: null });
 }
 
+// Mesmo molde dos hábitos: remove, avisa e oferece "Desfazer" (recria o registro).
 async function removerRegistro(id) {
-  if (!confirm(`Remover o registro #${id}?`)) return;
+  const alvo = enriquecer(registros.get().registros, habitos.get().habitos).find((r) => r.id === id);
+  const quem = alvo.habito ? alvo.habito.nome : `hábito #${alvo.habitoId}`;
   aviso.limpar();
   try {
     await registroService.remover(id);
-    aviso.sucesso('Registro removido.');
     if (registros.get().editandoId === id) cancelarEdicaoRegistro();
     await carregarRegistros();
+    const irParaTitulo = () => document.querySelector('#titulo-registros').focus(); // a linha sumiu: o foco não pode se perder
+    aviso.comAcao(`Registro de "${quem}" em ${formatarData(alvo.data)} removido.`, 'Desfazer', async () => {
+      try {
+        await registroService.criar({ habitoId: alvo.habitoId, data: alvo.data, valor: alvo.valor });
+        await carregarRegistros();
+        aviso.sucesso('Registro restaurado.');
+      } catch (e) {
+        aviso.erro(e.message);
+      }
+      irParaTitulo();
+    }, irParaTitulo);
   } catch (e) {
     aviso.erro(e.message);
   }

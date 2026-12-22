@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clientes · Banco UEPB</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <img src="img/logo.svg" width="36" height="36" alt="">
+    <h1>Banco UEPB · Clientes</h1>
+  </header>
+
+  <main class="container">
+    <div id="status" class="alert alert-info" role="status" aria-live="polite">Carregando clientes…</div>
+
+    <div class="row">
+      <section class="col-lg-4" aria-labelledby="titulo-form">
+        <h2 id="titulo-form">Novo cliente</h2>
+
+        <form id="form-cliente">
+          <div class="mb-3">
+            <label for="nome" class="form-label">Nome completo</label>
+            <input id="nome" name="nome" class="form-control" required minlength="3" autocomplete="name">
+          </div>
+
+          <div class="mb-3">
+            <label for="cpf" class="form-label">CPF</label>
+            <input id="cpf" name="cpf" class="form-control" required inputmode="numeric"
+                   pattern="\d{11}" maxlength="11" aria-describedby="cpf-dica">
+            <div id="cpf-dica" class="form-text">Somente os 11 números, sem pontos nem traço.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">E-mail</label>
+            <input id="email" name="email" type="email" class="form-control" required autocomplete="email">
+          </div>
+
+          <button id="salvar" type="submit" class="btn btn-primary">Salvar cliente</button>
+          <button id="cancelar" type="button" class="btn btn-outline-secondary d-none">Cancelar edição</button>
+        </form>
+      </section>
+
+      <section class="col-lg-8" aria-labelledby="titulo-lista">
+        <h2 id="titulo-lista" tabindex="-1">Clientes cadastrados</h2>
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Nome</th>
+              <th scope="col">CPF</th>
+              <th scope="col">E-mail</th>
+              <th scope="col">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
